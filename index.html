@@ -1,0 +1,731 @@
+<!doctype html>
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600;700;800;900&amp;display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+      rel="stylesheet"
+    />
+    <script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              primary: "#10b77f",
+              "background-light": "#f6f8f7",
+              "background-dark": "#10221c",
+            },
+            fontFamily: {
+              display: ["Inter"],
+            },
+            borderRadius: {
+              DEFAULT: "0.5rem",
+              lg: "1rem",
+              xl: "1.5rem",
+              full: "9999px",
+            },
+          },
+        },
+      };
+    </script>
+    <style>
+      .material-symbols-outlined {
+        font-variation-settings:
+          "FILL" 0,
+          "wght" 400,
+          "GRAD" 0,
+          "opsz" 24;
+      }
+    </style>
+  </head>
+  <body
+    class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-slate-100"
+  >
+    <div class="layout-container flex h-full grow flex-col">
+      <!-- Top Navigation -->
+      <header
+        class="sticky top-0 z-50 bg-white/80 dark:bg-background-dark/80 backdrop-blur-md border-b border-primary/10 px-4 md:px-10 py-3"
+      >
+        <div
+          class="max-w-7xl mx-auto flex items-center justify-between whitespace-nowrap"
+        >
+          <div class="flex items-center gap-8">
+            <div class="flex items-center gap-2 text-primary">
+              <span class="material-symbols-outlined text-3xl font-bold"
+                >shopping_basket</span
+              >
+              <h2
+                class="text-slate-900 dark:text-slate-100 text-xl font-bold leading-tight tracking-tight"
+              >
+                FreshMart
+              </h2>
+            </div>
+            <nav class="hidden lg:flex items-center gap-8">
+              <a
+                class="text-slate-700 dark:text-slate-300 hover:text-primary transition-colors text-sm font-medium"
+                href="#"
+                >Home</a
+              >
+              <a
+                class="text-slate-700 dark:text-slate-300 hover:text-primary transition-colors text-sm font-medium"
+                href="#"
+                >Shop</a
+              >
+              <a
+                class="text-slate-700 dark:text-slate-300 hover:text-primary transition-colors text-sm font-medium"
+                href="#"
+                >Categories</a
+              >
+              <a
+                class="text-slate-700 dark:text-slate-300 hover:text-primary transition-colors text-sm font-medium"
+                href="#"
+                >Contact</a
+              >
+            </nav>
+          </div>
+          <div class="flex flex-1 justify-end items-center gap-4 md:gap-6">
+            <label class="hidden md:flex flex-col min-w-40 h-10 max-w-64">
+              <div
+                class="flex w-full flex-1 items-stretch rounded-lg h-full overflow-hidden"
+              >
+                <div
+                  class="text-primary bg-primary/10 flex items-center justify-center px-3"
+                >
+                  <span class="material-symbols-outlined text-xl">search</span>
+                </div>
+                <input
+                  class="form-input flex w-full min-w-0 flex-1 border-none bg-primary/5 focus:ring-1 focus:ring-primary h-full placeholder:text-slate-400 text-sm px-2"
+                  placeholder="Search groceries..."
+                  value=""
+                />
+              </div>
+            </label>
+            <div class="flex gap-2">
+              <button
+                class="relative flex items-center justify-center rounded-lg h-10 w-10 bg-primary/10 text-slate-900 dark:text-slate-100 hover:bg-primary hover:text-white transition-all"
+              >
+                <span class="material-symbols-outlined text-xl"
+                  >shopping_cart</span
+                >
+                <span
+                  class="absolute -top-1 -right-1 bg-primary text-white text-[10px] font-bold h-4 w-4 rounded-full flex items-center justify-center"
+                  >3</span
+                >
+              </button>
+              <button
+                class="flex items-center justify-center rounded-lg h-10 px-4 bg-primary text-white gap-2 text-sm font-bold transition-transform active:scale-95"
+              >
+                <span class="material-symbols-outlined text-xl">person</span>
+                <span class="hidden sm:inline">Login</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </header>
+      <main class="flex-1">
+        <!-- Hero Section -->
+        <section class="p-4 md:p-10">
+          <div class="max-w-7xl mx-auto">
+            <div
+              class="relative overflow-hidden rounded-xl bg-slate-900 min-h-[500px] flex items-center px-6 md:px-16"
+              data-alt="Market stall with vibrant organic fresh vegetables and fruits"
+              style="
+                background-image:
+                  linear-gradient(
+                    to right,
+                    rgba(0, 0, 0, 0.8) 0%,
+                    rgba(0, 0, 0, 0.2) 100%
+                  ),
+                  url(&quot;https://lh3.googleusercontent.com/aida-public/AB6AXuCRYFsma1xwI9ANYcFASWxqu5Z0xYXruyKAyyBTxp2JjfUpW-F20mkqVTujePE2PNGNR21iQrkgNhYzeoloeoEu1wIUREZq8xHuuofO9qBNQaEPD32jTEqC9GtrWMbF4RwmMo6BAGMIsVa-sLYDsVxCIQ3__rAbqurU3eLTUNPSTW7GSxSUloZ-ODJ4i95Qrph0CdTnkxNJCpU9ti6scsvHF5JX2CHMgEkWatq1-BPmeagdEne5mL9X9Pwfgp7yoUrA3MiOTAvpOMkO&quot;);
+                background-size: cover;
+                background-position: center;
+              "
+            >
+              <div class="max-w-2xl flex flex-col gap-6">
+                <h1
+                  class="text-white text-5xl md:text-7xl font-black leading-tight tracking-tight"
+                >
+                  Fresh Groceries, Delivered to Your Doorstep
+                </h1>
+                <p
+                  class="text-slate-200 text-lg md:text-xl font-normal max-w-lg"
+                >
+                  Experience the finest quality groceries with seamless delivery
+                  across Bangladesh. Farm to table in 24 hours.
+                </p>
+                <div class="flex gap-4">
+                  <button
+                    class="bg-primary text-white px-8 py-4 rounded-lg font-bold text-lg hover:shadow-lg hover:shadow-primary/20 transition-all active:scale-95"
+                  >
+                    Shop Now
+                  </button>
+                  <button
+                    class="bg-white/10 backdrop-blur-sm text-white border border-white/20 px-8 py-4 rounded-lg font-bold text-lg hover:bg-white/20 transition-all"
+                  >
+                    View Offers
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+        <!-- Categories Section -->
+        <section class="max-w-7xl mx-auto px-4 md:px-10 py-10">
+          <div class="flex items-center justify-between mb-8">
+            <h2 class="text-2xl md:text-3xl font-bold">Shop by Categories</h2>
+            <a
+              class="text-primary font-semibold flex items-center gap-1"
+              href="#"
+              >View All
+              <span class="material-symbols-outlined">chevron_right</span></a
+            >
+          </div>
+          <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
+            <div
+              class="group flex flex-col gap-3 rounded-xl border border-primary/10 bg-white dark:bg-slate-800/50 p-6 items-center text-center hover:border-primary hover:shadow-lg transition-all cursor-pointer"
+            >
+              <div
+                class="h-16 w-16 rounded-full bg-primary/10 flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-white transition-colors"
+              >
+                <span class="material-symbols-outlined text-4xl">eco</span>
+              </div>
+              <h3 class="text-lg font-bold">Vegetables</h3>
+            </div>
+            <div
+              class="group flex flex-col gap-3 rounded-xl border border-primary/10 bg-white dark:bg-slate-800/50 p-6 items-center text-center hover:border-primary hover:shadow-lg transition-all cursor-pointer"
+            >
+              <div
+                class="h-16 w-16 rounded-full bg-primary/10 flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-white transition-colors"
+              >
+                <span class="material-symbols-outlined text-4xl"
+                  >nutrition</span
+                >
+              </div>
+              <h3 class="text-lg font-bold">Fruits</h3>
+            </div>
+            <div
+              class="group flex flex-col gap-3 rounded-xl border border-primary/10 bg-white dark:bg-slate-800/50 p-6 items-center text-center hover:border-primary hover:shadow-lg transition-all cursor-pointer"
+            >
+              <div
+                class="h-16 w-16 rounded-full bg-primary/10 flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-white transition-colors"
+              >
+                <span class="material-symbols-outlined text-4xl"
+                  >bakery_dining</span
+                >
+              </div>
+              <h3 class="text-lg font-bold">Rice</h3>
+            </div>
+            <div
+              class="group flex flex-col gap-3 rounded-xl border border-primary/10 bg-white dark:bg-slate-800/50 p-6 items-center text-center hover:border-primary hover:shadow-lg transition-all cursor-pointer"
+            >
+              <div
+                class="h-16 w-16 rounded-full bg-primary/10 flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-white transition-colors"
+              >
+                <span class="material-symbols-outlined text-4xl"
+                  >kebab_dining</span
+                >
+              </div>
+              <h3 class="text-lg font-bold">Meat</h3>
+            </div>
+            <div
+              class="group flex flex-col gap-3 rounded-xl border border-primary/10 bg-white dark:bg-slate-800/50 p-6 items-center text-center hover:border-primary hover:shadow-lg transition-all cursor-pointer"
+            >
+              <div
+                class="h-16 w-16 rounded-full bg-primary/10 flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-white transition-colors"
+              >
+                <span class="material-symbols-outlined text-4xl"
+                  >water_drop</span
+                >
+              </div>
+              <h3 class="text-lg font-bold">Dairy</h3>
+            </div>
+            <div
+              class="group flex flex-col gap-3 rounded-xl border border-primary/10 bg-white dark:bg-slate-800/50 p-6 items-center text-center hover:border-primary hover:shadow-lg transition-all cursor-pointer"
+            >
+              <div
+                class="h-16 w-16 rounded-full bg-primary/10 flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-white transition-colors"
+              >
+                <span class="material-symbols-outlined text-4xl"
+                  >local_bar</span
+                >
+              </div>
+              <h3 class="text-lg font-bold">Beverages</h3>
+            </div>
+          </div>
+        </section>
+        <!-- Featured Products -->
+        <section class="max-w-7xl mx-auto px-4 md:px-10 py-10">
+          <div class="flex items-center justify-between mb-8">
+            <h2 class="text-2xl md:text-3xl font-bold">Featured Products</h2>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            <!-- Product Card 1 -->
+            <div
+              class="group relative bg-white dark:bg-slate-800/50 border border-primary/10 rounded-xl p-4 hover:shadow-xl transition-all"
+            >
+              <button
+                class="absolute top-4 right-4 z-10 p-2 bg-white/80 rounded-full text-slate-400 hover:text-red-500 transition-colors"
+              >
+                <span class="material-symbols-outlined text-xl">favorite</span>
+              </button>
+              <div class="relative h-48 overflow-hidden rounded-lg mb-4">
+                <img
+                  class="w-full h-full object-cover group-hover:scale-110 transition-transform"
+                  data-alt="A bunch of fresh organic green asparagus"
+                  src="https://lh3.googleusercontent.com/aida-public/AB6AXuCYkWdM5MP93LRkLIih6D-WVOocDhPgfLfXeDi5yXc5ELICxjehgI6_HQx29s1KwiAV9Zglo3i4ktGJPcWfIXVyu4kwFWpx4opVyvQ1poLWSZKll8g0v0-ftGzxA5-JZoBXJK1fzk380UhoiE9NSAxeeSjRQTYNmqmxE2dQu7J7BT4P0v0EFemtbVylWKwZaMej2XyzF0yv_n-IrF8Yb9MKqK9tkjG3X28CXJ8G5Wlppes0fZJiBQQsemyrZpIzBMCMnoESOKQtMtpR"
+                />
+                <div
+                  class="absolute bottom-2 left-2 bg-red-500 text-white text-[10px] font-bold px-2 py-1 rounded"
+                >
+                  15% OFF
+                </div>
+              </div>
+              <h4 class="font-bold text-lg mb-1">Organic Green Asparagus</h4>
+              <div class="flex items-center gap-1 mb-2 text-yellow-400">
+                <span class="material-symbols-outlined text-sm">star</span>
+                <span class="material-symbols-outlined text-sm">star</span>
+                <span class="material-symbols-outlined text-sm">star</span>
+                <span class="material-symbols-outlined text-sm">star</span>
+                <span class="material-symbols-outlined text-sm text-slate-300"
+                  >star</span
+                >
+                <span class="text-slate-400 text-xs ml-1">(42)</span>
+              </div>
+              <div class="flex items-end gap-2 mb-4">
+                <span class="text-xl font-bold text-primary">৳240</span>
+                <span class="text-sm text-slate-400 line-through">৳280</span>
+              </div>
+              <button
+                class="w-full bg-primary/10 hover:bg-primary hover:text-white text-primary font-bold py-2 rounded-lg transition-colors flex items-center justify-center gap-2"
+              >
+                <span class="material-symbols-outlined text-xl"
+                  >add_shopping_cart</span
+                >
+                Add to Cart
+              </button>
+            </div>
+            <!-- Product Card 2 -->
+            <div
+              class="group relative bg-white dark:bg-slate-800/50 border border-primary/10 rounded-xl p-4 hover:shadow-xl transition-all"
+            >
+              <button
+                class="absolute top-4 right-4 z-10 p-2 bg-white/80 rounded-full text-slate-400 hover:text-red-500 transition-colors"
+              >
+                <span class="material-symbols-outlined text-xl">favorite</span>
+              </button>
+              <div class="relative h-48 overflow-hidden rounded-lg mb-4">
+                <img
+                  class="w-full h-full object-cover group-hover:scale-110 transition-transform"
+                  data-alt="Juicy red apples in a wooden crate"
+                  src="https://lh3.googleusercontent.com/aida-public/AB6AXuAwpbcN4CsAw8JGLYg3lxZnkVDbViNF7WJVuYjdMBy9YpYAJ4beAYjekHu6wS953APnNtewocO4cBjw0sRtLpjo6Uj6zlhWq9DnLgTOzj85E10mg-B3gK-vInQkDUvt57cRMhGA5l6bdM5-nikPoEjkgD-iMM4rO61nO8EvGk2zanpHgEJTN_p_WmuuhKy2-3IE5S6Esnp_dBs7CCc3r5el2apDgJvdW5Ze7eJbCSfMUMiPtGnxfPtwUGW2Zbd-z0QTTprwrgg0M7_n"
+                />
+              </div>
+              <h4 class="font-bold text-lg mb-1">Red Fuji Apple (1kg)</h4>
+              <div class="flex items-center gap-1 mb-2 text-yellow-400">
+                <span class="material-symbols-outlined text-sm">star</span>
+                <span class="material-symbols-outlined text-sm">star</span>
+                <span class="material-symbols-outlined text-sm">star</span>
+                <span class="material-symbols-outlined text-sm">star</span>
+                <span class="material-symbols-outlined text-sm">star</span>
+                <span class="text-slate-400 text-xs ml-1">(128)</span>
+              </div>
+              <div class="flex items-end gap-2 mb-4">
+                <span class="text-xl font-bold text-primary">৳350</span>
+              </div>
+              <button
+                class="w-full bg-primary/10 hover:bg-primary hover:text-white text-primary font-bold py-2 rounded-lg transition-colors flex items-center justify-center gap-2"
+              >
+                <span class="material-symbols-outlined text-xl"
+                  >add_shopping_cart</span
+                >
+                Add to Cart
+              </button>
+            </div>
+            <!-- Product Card 3 -->
+            <div
+              class="group relative bg-white dark:bg-slate-800/50 border border-primary/10 rounded-xl p-4 hover:shadow-xl transition-all"
+            >
+              <button
+                class="absolute top-4 right-4 z-10 p-2 bg-white/80 rounded-full text-slate-400 hover:text-red-500 transition-colors"
+              >
+                <span class="material-symbols-outlined text-xl">favorite</span>
+              </button>
+              <div class="relative h-48 overflow-hidden rounded-lg mb-4">
+                <img
+                  class="w-full h-full object-cover group-hover:scale-110 transition-transform"
+                  data-alt="Premium Basmati rice grains in a bowl"
+                  src="https://lh3.googleusercontent.com/aida-public/AB6AXuA5JqA-D4iwYEsajAhlxLy_P32ndE-ElorqF0r5dJrCrP82lwPc4UIlkOSTeOvP9ufu-ynu2MUYTZrfGm5QPR21b-9NrQq2unppJEOtHvIfibwAZHGGEGc_LVB0gwtRfhI-GihYXABWyLFKU3gEnQMd6VoLgUGc1bZELu8miOjbarf4cbYkyIof1BmS0fqcaY4hxzm9OhoZUCZXJ57flnivztYs7__dMw0G2jVTudnNcdwY_6X2MKNpWKQFPCI60dmgn_BkFn0wKleW"
+                />
+                <div
+                  class="absolute bottom-2 left-2 bg-primary text-white text-[10px] font-bold px-2 py-1 rounded"
+                >
+                  POPULAR
+                </div>
+              </div>
+              <h4 class="font-bold text-lg mb-1">Premium Basmati Rice (5kg)</h4>
+              <div class="flex items-center gap-1 mb-2 text-yellow-400">
+                <span class="material-symbols-outlined text-sm">star</span>
+                <span class="material-symbols-outlined text-sm">star</span>
+                <span class="material-symbols-outlined text-sm">star</span>
+                <span class="material-symbols-outlined text-sm">star</span>
+                <span class="material-symbols-outlined text-sm text-slate-300"
+                  >star</span
+                >
+                <span class="text-slate-400 text-xs ml-1">(89)</span>
+              </div>
+              <div class="flex items-end gap-2 mb-4">
+                <span class="text-xl font-bold text-primary">৳850</span>
+              </div>
+              <button
+                class="w-full bg-primary/10 hover:bg-primary hover:text-white text-primary font-bold py-2 rounded-lg transition-colors flex items-center justify-center gap-2"
+              >
+                <span class="material-symbols-outlined text-xl"
+                  >add_shopping_cart</span
+                >
+                Add to Cart
+              </button>
+            </div>
+            <!-- Product Card 4 -->
+            <div
+              class="group relative bg-white dark:bg-slate-800/50 border border-primary/10 rounded-xl p-4 hover:shadow-xl transition-all"
+            >
+              <button
+                class="absolute top-4 right-4 z-10 p-2 bg-white/80 rounded-full text-slate-400 hover:text-red-500 transition-colors"
+              >
+                <span class="material-symbols-outlined text-xl">favorite</span>
+              </button>
+              <div class="relative h-48 overflow-hidden rounded-lg mb-4">
+                <img
+                  class="w-full h-full object-cover group-hover:scale-110 transition-transform"
+                  data-alt="Glass bottle of fresh whole milk"
+                  src="https://lh3.googleusercontent.com/aida-public/AB6AXuAL4MqGuZfOAlIeKwe8CcslE4Xd7X-PYHWf4ps2PkJE5BKbLghqesoitrVD21ttyQXFo8TLCbAHLejSdbgfhrTn9IDyaPUegmgTTICpOhEVYpuVKgjFY87zgEXDhxIrODlFIlEYMA7IfitliXaA1RW9m9L-PFVZZORFNy54twhKPYB4mOFjUvYIkTo1oMbGNYJnJ146kmB5BV5KZH6WcmLW7jJ1ADmcWj5QOgX6Buxc5pk57WxfWALqlPNOSn3uZEkLlF1P6qG2SDiE"
+                />
+                <div
+                  class="absolute bottom-2 left-2 bg-red-500 text-white text-[10px] font-bold px-2 py-1 rounded"
+                >
+                  20% OFF
+                </div>
+              </div>
+              <h4 class="font-bold text-lg mb-1">Pure Farm Milk (1L)</h4>
+              <div class="flex items-center gap-1 mb-2 text-yellow-400">
+                <span class="material-symbols-outlined text-sm">star</span>
+                <span class="material-symbols-outlined text-sm">star</span>
+                <span class="material-symbols-outlined text-sm">star</span>
+                <span class="material-symbols-outlined text-sm">star</span>
+                <span class="material-symbols-outlined text-sm">star</span>
+                <span class="text-slate-400 text-xs ml-1">(215)</span>
+              </div>
+              <div class="flex items-end gap-2 mb-4">
+                <span class="text-xl font-bold text-primary">৳80</span>
+                <span class="text-sm text-slate-400 line-through">৳100</span>
+              </div>
+              <button
+                class="w-full bg-primary/10 hover:bg-primary hover:text-white text-primary font-bold py-2 rounded-lg transition-colors flex items-center justify-center gap-2"
+              >
+                <span class="material-symbols-outlined text-xl"
+                  >add_shopping_cart</span
+                >
+                Add to Cart
+              </button>
+            </div>
+          </div>
+        </section>
+        <!-- Promotional Banner -->
+        <section class="max-w-7xl mx-auto px-4 md:px-10 py-10">
+          <div
+            class="bg-primary/10 border border-primary/20 rounded-2xl p-8 md:p-12 relative overflow-hidden flex flex-col md:flex-row items-center gap-10"
+          >
+            <div class="flex-1 z-10 text-center md:text-left">
+              <span
+                class="bg-primary text-white text-xs font-bold px-3 py-1 rounded-full uppercase tracking-widest mb-4 inline-block"
+                >Limited Time Offer</span
+              >
+              <h2
+                class="text-4xl md:text-5xl font-black text-slate-900 dark:text-slate-100 mb-4 leading-tight"
+              >
+                Big Summer Sale
+              </h2>
+              <p
+                class="text-xl text-slate-600 dark:text-slate-300 mb-8 max-w-md"
+              >
+                Up to 30% Off on Fresh Fruits &amp; Exotic Berries. Keep your
+                summer refreshing!
+              </p>
+              <button
+                class="bg-slate-900 dark:bg-white dark:text-slate-900 text-white px-8 py-3 rounded-lg font-bold hover:shadow-xl transition-all active:scale-95"
+              >
+                Claim Offer
+              </button>
+            </div>
+            <div class="flex-1 z-10 relative">
+              <img
+                class="rounded-xl shadow-2xl transform rotate-3 hover:rotate-0 transition-transform duration-500"
+                data-alt="Assorted colorful summer fruits in a layout"
+                src="https://lh3.googleusercontent.com/aida-public/AB6AXuAU8hNgTrmAiF8wyoTweOoBBGVhWlJqDQVtJggox3EEQScdP__RzR865LmSmfKRvEsyeiWzLUsW8VDrdGKObejRCmFXyuFd22zyZPsu-AU_8f-nY8mvQ1gsPDiu1rKKa43yW_P6kV-UfwVUJ7eYZOkouUpnO-pz5iLLMENJV44lCe0MzunER8IvTahAIlhC2xKyTzpGRU4y3NSRb-fzFzGiNnch_SILRkBrUI1UlfB4g9pQO55XXmpdo6Wtt20kerUMhHH1s7ku86Kh"
+              />
+            </div>
+            <div
+              class="absolute -right-20 -bottom-20 w-80 h-80 bg-primary/20 rounded-full blur-3xl"
+            ></div>
+          </div>
+        </section>
+        <!-- Why Choose Us -->
+        <section class="bg-primary/5 py-20 mt-10">
+          <div class="max-w-7xl mx-auto px-4 md:px-10">
+            <h2 class="text-3xl font-bold text-center mb-16">
+              Why Choose FreshMart?
+            </h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-10">
+              <div class="text-center group">
+                <div
+                  class="h-20 w-20 bg-white dark:bg-slate-800 shadow-lg rounded-2xl flex items-center justify-center text-primary mx-auto mb-6 group-hover:bg-primary group-hover:text-white transition-all"
+                >
+                  <span class="material-symbols-outlined text-4xl"
+                    >verified_user</span
+                  >
+                </div>
+                <h3 class="text-xl font-bold mb-3">Freshness Guaranteed</h3>
+                <p class="text-slate-600 dark:text-slate-400">
+                  Directly sourced from local farmers to ensure maximum
+                  freshness and quality.
+                </p>
+              </div>
+              <div class="text-center group">
+                <div
+                  class="h-20 w-20 bg-white dark:bg-slate-800 shadow-lg rounded-2xl flex items-center justify-center text-primary mx-auto mb-6 group-hover:bg-primary group-hover:text-white transition-all"
+                >
+                  <span class="material-symbols-outlined text-4xl"
+                    >local_shipping</span
+                  >
+                </div>
+                <h3 class="text-xl font-bold mb-3">Fast Delivery</h3>
+                <p class="text-slate-600 dark:text-slate-400">
+                  Same-day delivery in Dhaka and 24-hour delivery across
+                  Bangladesh.
+                </p>
+              </div>
+              <div class="text-center group">
+                <div
+                  class="h-20 w-20 bg-white dark:bg-slate-800 shadow-lg rounded-2xl flex items-center justify-center text-primary mx-auto mb-6 group-hover:bg-primary group-hover:text-white transition-all"
+                >
+                  <span class="material-symbols-outlined text-4xl"
+                    >payments</span
+                  >
+                </div>
+                <h3 class="text-xl font-bold mb-3">Best Prices</h3>
+                <p class="text-slate-600 dark:text-slate-400">
+                  Competitive pricing and exclusive daily discounts on premium
+                  groceries.
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+        <!-- Newsletter -->
+        <section class="max-w-4xl mx-auto px-4 md:px-10 py-20 text-center">
+          <div
+            class="bg-primary rounded-3xl p-10 md:p-16 text-white relative overflow-hidden"
+          >
+            <div class="relative z-10">
+              <h2 class="text-3xl md:text-4xl font-black mb-4">
+                Subscribe for Latest Updates
+              </h2>
+              <p class="text-white/80 mb-8 text-lg">
+                Join 10,000+ shoppers and get exclusive deals delivered to your
+                inbox.
+              </p>
+              <form class="flex flex-col sm:flex-row gap-4 max-w-lg mx-auto">
+                <input
+                  class="flex-1 rounded-lg px-6 py-4 text-slate-900 border-none focus:ring-4 focus:ring-white/20"
+                  placeholder="Enter your email address"
+                  type="email"
+                />
+                <button
+                  class="bg-slate-900 text-white px-8 py-4 rounded-lg font-bold hover:bg-slate-800 transition-colors"
+                  type="submit"
+                >
+                  Subscribe
+                </button>
+              </form>
+            </div>
+            <div
+              class="absolute -top-10 -left-10 w-40 h-40 bg-white/10 rounded-full blur-2xl"
+            ></div>
+            <div
+              class="absolute -bottom-10 -right-10 w-40 h-40 bg-white/10 rounded-full blur-2xl"
+            ></div>
+          </div>
+        </section>
+      </main>
+      <!-- Footer -->
+      <footer
+        class="bg-white dark:bg-slate-900 border-t border-primary/10 pt-16 pb-10"
+      >
+        <div class="max-w-7xl mx-auto px-4 md:px-10">
+          <div
+            class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-16"
+          >
+            <div>
+              <div class="flex items-center gap-2 text-primary mb-6">
+                <span class="material-symbols-outlined text-3xl font-bold"
+                  >shopping_basket</span
+                >
+                <h2
+                  class="text-slate-900 dark:text-slate-100 text-xl font-bold"
+                >
+                  FreshMart
+                </h2>
+              </div>
+              <p
+                class="text-slate-600 dark:text-slate-400 mb-6 leading-relaxed"
+              >
+                Bangladesh's most trusted online grocery shop providing premium
+                quality fresh produce and daily essentials.
+              </p>
+              <div class="flex gap-4">
+                <a
+                  class="h-10 w-10 rounded-full bg-primary/10 text-primary flex items-center justify-center hover:bg-primary hover:text-white transition-all"
+                  href="#"
+                >
+                  <span class="material-symbols-outlined text-xl">public</span>
+                </a>
+                <a
+                  class="h-10 w-10 rounded-full bg-primary/10 text-primary flex items-center justify-center hover:bg-primary hover:text-white transition-all"
+                  href="#"
+                >
+                  <span class="material-symbols-outlined text-xl">camera</span>
+                </a>
+                <a
+                  class="h-10 w-10 rounded-full bg-primary/10 text-primary flex items-center justify-center hover:bg-primary hover:text-white transition-all"
+                  href="#"
+                >
+                  <span class="material-symbols-outlined text-xl"
+                    >alternate_email</span
+                  >
+                </a>
+              </div>
+            </div>
+            <div>
+              <h4 class="text-lg font-bold mb-6">Quick Links</h4>
+              <ul
+                class="flex flex-col gap-3 text-slate-600 dark:text-slate-400"
+              >
+                <li>
+                  <a class="hover:text-primary transition-colors" href="#"
+                    >About Us</a
+                  >
+                </li>
+                <li>
+                  <a class="hover:text-primary transition-colors" href="#"
+                    >Shop</a
+                  >
+                </li>
+                <li>
+                  <a class="hover:text-primary transition-colors" href="#"
+                    >Track My Order</a
+                  >
+                </li>
+                <li>
+                  <a class="hover:text-primary transition-colors" href="#"
+                    >Terms &amp; Conditions</a
+                  >
+                </li>
+                <li>
+                  <a class="hover:text-primary transition-colors" href="#"
+                    >Privacy Policy</a
+                  >
+                </li>
+              </ul>
+            </div>
+            <div>
+              <h4 class="text-lg font-bold mb-6">Support</h4>
+              <ul
+                class="flex flex-col gap-3 text-slate-600 dark:text-slate-400"
+              >
+                <li>
+                  <a class="hover:text-primary transition-colors" href="#"
+                    >Help Center</a
+                  >
+                </li>
+                <li>
+                  <a class="hover:text-primary transition-colors" href="#"
+                    >Return Policy</a
+                  >
+                </li>
+                <li>
+                  <a class="hover:text-primary transition-colors" href="#"
+                    >Shipping Fees</a
+                  >
+                </li>
+                <li>
+                  <a class="hover:text-primary transition-colors" href="#"
+                    >FAQ</a
+                  >
+                </li>
+                <li>
+                  <a class="hover:text-primary transition-colors" href="#"
+                    >Contact Support</a
+                  >
+                </li>
+              </ul>
+            </div>
+            <div>
+              <h4 class="text-lg font-bold mb-6">Contact Information</h4>
+              <div
+                class="flex flex-col gap-4 text-slate-600 dark:text-slate-400"
+              >
+                <div class="flex items-start gap-3">
+                  <span class="material-symbols-outlined text-primary"
+                    >location_on</span
+                  >
+                  <span>Gulshan 1, Dhaka 1212, Bangladesh</span>
+                </div>
+                <div class="flex items-start gap-3">
+                  <span class="material-symbols-outlined text-primary"
+                    >call</span
+                  >
+                  <span>+880 1234-567890</span>
+                </div>
+                <div class="flex items-start gap-3">
+                  <span class="material-symbols-outlined text-primary"
+                    >mail</span
+                  >
+                  <span>support@freshmart.com.bd</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div
+            class="pt-8 border-t border-primary/10 flex flex-col md:flex-row items-center justify-between gap-4 text-sm text-slate-500"
+          >
+            <p>© 2024 FreshMart Bangladesh. All rights reserved.</p>
+            <div class="flex gap-6">
+              <img
+                class="h-6 opacity-50 grayscale hover:grayscale-0 transition-all"
+                data-alt="Visa and Mastercard payment icons"
+                src="https://lh3.googleusercontent.com/aida-public/AB6AXuBbhvPtz7A_kdusXjMBKXootvdJ2JmlXBUm2E4I2VmFszg6p4iufLpafXAJ4p67L5wsgarxwhy3wdbY3orBugcG7bjEstqmnXa3KGH4Z647UPtWXwtX-gkg626LqMYVkAJUuGJu19LxfDnM2FOB9utsbOxeODDQ5iIpKkopa5hDEfvBWSIhHfNR3hRnvMA9zS4Q9bxMbPTy6dfYHCV-64qhm86X3z05s1kYZusAV2YimGQgl8ju9jnAIqBsTJcTt-F6LdmoREH_KFiR"
+              />
+              <img
+                class="h-6 opacity-50 grayscale hover:grayscale-0 transition-all"
+                data-alt="Mobile banking payment logos"
+                src="https://lh3.googleusercontent.com/aida-public/AB6AXuAYSsyphckY-U-uRSNDvJxrp1QXKlRJp8OQhazr0sDY4gKKt2-bJbxX7Gu21Emh9q52j8VWlDXk8lgkHMIF8gGqRLv5XG3YBePc712X0hYk5D3vJCCLekJGCF4m7namIrN2Qxecjf_sW7WDAiBF-fggvkVC-6gC9p0_x_V23YAtYbTnT-YZPptJDbkO0OFc4R3agRuMSlKUAPgiqVKKGdbOGZZ8fjF9IPtYkzbhubHmQVoeTHQKxUizhTUZ2362UJb2GXJez8zZK3hd"
+              />
+            </div>
+          </div>
+        </div>
+      </footer>
+    </div>
+  </body>
+</html>
